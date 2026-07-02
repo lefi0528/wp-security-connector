@@ -4,7 +4,7 @@ Tags: malware, security, scanner, security-audit, hacked
 Requires at least: 6.0
 Tested up to: 7.0
 Requires PHP: 8.0
-Stable tag: 0.8.0
+Stable tag: 0.8.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -71,11 +71,17 @@ Only the files needed for analysis are read on demand during a scan. They are no
 
 == Changelog ==
 
+= 0.8.1 =
+* Privacy: the database scan no longer returns site administrators' email addresses (only non-personal signals: unusual login, account age).
+
 = 0.8.0 =
 * Read-only connector: info, files, file content and database scan endpoints.
 * HMAC-SHA256 authentication with signed query string.
 
 == Upgrade Notice ==
+
+= 0.8.1 =
+Privacy improvement: administrator email addresses are no longer transmitted during database scans.
 
 = 0.8.0 =
 Read-only connector with database scanning and HMAC-SHA256 authentication.
