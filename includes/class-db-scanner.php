@@ -100,12 +100,14 @@ class GENISECO_Db_Scanner
 
     private function scan_privileged_users(): array
     {
-        // JAMAIS de user_pass. On renvoie les comptes admin/éditeur (peu nombreux) pour
-        // détecter un admin pirate injecté (souvent récent, login/email atypique).
+        // JAMAIS de user_pass NI d'user_email : on ne transmet pas de données personnelles
+        // des utilisateurs du site scanné hors périmètre (RGPD, cf. politique de
+        // confidentialité). On renvoie les comptes admin/éditeur (peu nombreux) pour détecter
+        // un admin pirate injecté, via des signaux NON personnels : login atypique + ancienneté.
         $users = get_users([
             'role__in' => ['administrator', 'editor'],
             'number'   => 100,
-            'fields'   => ['ID', 'user_login', 'user_email', 'user_registered'],
+            'fields'   => ['ID', 'user_login', 'user_registered'],
         ]);
 
         $out = [];
@@ -122,7 +124,6 @@ class GENISECO_Db_Scanner
             }
             $out[] = [
                 'login'      => (string) $u->user_login,
-                'email'      => (string) $u->user_email,
                 'roles'      => array_values((array) $roles),
                 'registered' => (string) $u->user_registered,
                 'flags'      => $flags,
