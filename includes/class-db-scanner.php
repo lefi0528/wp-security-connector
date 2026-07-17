@@ -217,6 +217,14 @@ class GENISECO_Db_Scanner
     {
         $found = [];
         foreach (self::ALL_TRIGGERS as $token) {
+            // Un mot comme "evaluation" ne constitue pas un appel PHP eval(). Le LIKE
+            // SQL reste volontairement large, puis cette seconde passe confirme la syntaxe.
+            if ($token === 'eval') {
+                if (preg_match('/\beval\s*\(/i', $value) === 1) {
+                    $found[] = $token;
+                }
+                continue;
+            }
             if (stripos($value, $token) !== false) {
                 $found[] = $token;
             }
