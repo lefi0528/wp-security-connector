@@ -22,10 +22,13 @@ class GENISECO_Api_Server
 {
     private const NAMESPACE = 'wsc/v1';
 
+    // Promotion de constructeur = PHP 8.0 (OK, cf. Requires PHP). NE PAS ajouter le mot-clé
+    // d'immutabilité PHP 8.1 ici : il provoquait une erreur FATALE de parsing sur les sites
+    // en PHP 8.0 exact (le garde-fou 8.0 laissait charger ce fichier, puis 8.0 ne le connaît pas).
     public function __construct(
-        private readonly GENISECO_Hmac_Auth $auth,
-        private readonly GENISECO_File_Manager $files,
-        private readonly ?GENISECO_Db_Scanner $db = null,
+        private GENISECO_Hmac_Auth $auth,
+        private GENISECO_File_Manager $files,
+        private ?GENISECO_Db_Scanner $db = null,
     ) {}
 
     public function register_routes(): void

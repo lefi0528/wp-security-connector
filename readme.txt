@@ -4,7 +4,7 @@ Tags: malware, security, scanner, security-audit, hacked
 Requires at least: 6.0
 Tested up to: 7.0
 Requires PHP: 8.0
-Stable tag: 0.8.1
+Stable tag: 0.8.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -70,6 +70,9 @@ Only the files needed for analysis are read on demand during a scan. They are no
 2. The WP Security dashboard: scan report (infected files, entry point, risk score).
 
 == Changelog ==
+
+= 0.8.2 =
+* Critical fix: removed a PHP 8.1-only `readonly` keyword that caused a fatal parse error on sites running exactly PHP 8.0. The plugin now loads correctly on PHP 8.0+ as stated.
 
 = 0.8.1 =
 * Privacy: the database scan no longer returns site administrators' email addresses (only non-personal signals: unusual login, account age).
