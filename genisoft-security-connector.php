@@ -4,7 +4,7 @@
  * Plugin Name: Genisoft Security Connector
  * Plugin URI:  https://wordpress.genisoft.fr
  * Description: Secure connector that exposes an HMAC-SHA256 authenticated, read-only REST API used by the WP Security malware-scanning service to audit your site remotely.
- * Version:     0.8.2
+ * Version:     0.9.0
  * Author:      Genisoft
  * Author URI:  https://www.genisoft.fr
  * License:     GPLv2 or later
@@ -23,7 +23,7 @@ if (!defined('ABSPATH')) {
     exit; // Direct access not allowed
 }
 
-define('GENISECO_VERSION', '0.8.2');
+define('GENISECO_VERSION', '0.9.0');
 define('GENISECO_PLUGIN_DIR', plugin_dir_path(__FILE__));
 define('GENISECO_MIN_WP_VERSION', '6.0');
 define('GENISECO_MIN_PHP_VERSION', '8.0');

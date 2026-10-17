@@ -50,6 +50,7 @@ class GENISECO_Db_Scanner
         'api', 'smtp', 'license', 'licence', 'private', 'oauth', 'client_secret',
     ];
 
+    /** @return array{options: list<array<string, mixed>>, users_priv: list<array<string, mixed>>, cron: list<array<string, mixed>>, posts: list<array<string, mixed>>, generated: string} */
     public function scan(): array
     {
         return [
@@ -63,6 +64,7 @@ class GENISECO_Db_Scanner
 
     // ─── Options ──────────────────────────────────────────────────────────────
 
+    /** @return list<array<string, mixed>> */
     private function scan_options(): array
     {
         global $wpdb;
@@ -98,6 +100,7 @@ class GENISECO_Db_Scanner
 
     // ─── Utilisateurs privilégiés ───────────────────────────────────────────────
 
+    /** @return list<array<string, mixed>> */
     private function scan_privileged_users(): array
     {
         // JAMAIS de user_pass NI d'user_email : on ne transmet pas de données personnelles
@@ -134,6 +137,7 @@ class GENISECO_Db_Scanner
 
     // ─── Cron ───────────────────────────────────────────────────────────────────
 
+    /** @return list<array<string, mixed>> */
     private function scan_cron(): array
     {
         $cron = function_exists('_get_cron_array') ? (_get_cron_array() ?: []) : [];
@@ -167,6 +171,7 @@ class GENISECO_Db_Scanner
 
     // ─── Posts publiés ──────────────────────────────────────────────────────────
 
+    /** @return list<array<string, mixed>> */
     private function scan_posts(): array
     {
         global $wpdb;
@@ -200,7 +205,11 @@ class GENISECO_Db_Scanner
 
     // ─── Helpers ────────────────────────────────────────────────────────────────
 
-    /** Construit `(col LIKE %s OR col LIKE %s …)` + les valeurs liées (esc_like). */
+    /**
+     * Construit `(col LIKE %s OR col LIKE %s …)` + les valeurs liées (esc_like).
+     *
+     * @return array{0: string, 1: list<string>}
+     */
     private function like_clause(string $column): array
     {
         global $wpdb;
@@ -213,6 +222,7 @@ class GENISECO_Db_Scanner
         return ['(' . implode(' OR ', $parts) . ')', $params];
     }
 
+    /** @return list<string> */
     private function find_triggers(string $value): array
     {
         $found = [];
@@ -243,7 +253,11 @@ class GENISECO_Db_Scanner
         return false;
     }
 
-    /** Extrait autour du 1er token + caviardage défensif des secrets résiduels. */
+    /**
+     * Extrait autour du 1er token + caviardage défensif des secrets résiduels.
+     *
+     * @param list<string> $triggers
+     */
     private function snippet_around(string $value, array $triggers): string
     {
         $pos = false;

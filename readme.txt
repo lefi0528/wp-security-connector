@@ -4,7 +4,7 @@ Tags: malware, security, scanner, security-audit, hacked
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 8.0
-Stable tag: 0.8.2
+Stable tag: 0.9.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -71,6 +71,10 @@ Only the files needed for analysis are read on demand during a scan. They are no
 
 == Changelog ==
 
+= 0.9.0 =
+* Compatibility: files such as `wp-config.php` and `.htaccess` can now be read for analysis on hosts whose firewall (ModSecurity, Imunify360, LiteSpeed) blocks any URL containing these file names. The file path can be sent base64url-encoded in the signed `p` parameter; the `/info` endpoint announces this with `capabilities: ["file_b64"]`.
+* Unchanged security: the encoded path is covered by the HMAC signature, still confined to the WordPress directory, secret files (`.env`, `.htpasswd`, private keys) are still never served, and `wp-config.php` credentials and salts are still redacted. The connector remains strictly read-only.
+
 = 0.8.2 =
 * Critical fix: removed a PHP 8.1-only `readonly` keyword that caused a fatal parse error on sites running exactly PHP 8.0. The plugin now loads correctly on PHP 8.0+ as stated.
 
@@ -82,6 +86,9 @@ Only the files needed for analysis are read on demand during a scan. They are no
 * HMAC-SHA256 authentication with signed query string.
 
 == Upgrade Notice ==
+
+= 0.9.0 =
+Lets the scanner analyse wp-config.php and .htaccess on hosts whose firewall blocks these file names in URLs. Recommended for all sites.
 
 = 0.8.1 =
 Privacy improvement: administrator email addresses are no longer transmitted during database scans.

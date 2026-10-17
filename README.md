@@ -49,12 +49,19 @@ La sécurité est le cœur du produit, donc le connecteur est volontairement **m
 
 | Endpoint | Méthode | Rôle |
 |---|---|---|
-| `/wsc/v1/info` | GET | Version WP, plugins, thèmes (pour le diagnostic) |
+| `/wsc/v1/info` | GET | Version WP, plugins, thèmes, capacités du connecteur (pour le diagnostic) |
 | `/wsc/v1/files` | GET | Listing des fichiers à analyser |
-| `/wsc/v1/file` | GET | Lecture d'un fichier (analyse statique) |
+| `/wsc/v1/file` | GET | Lecture d'un fichier (analyse statique) — `?path=<chemin>` ou `?p=<base64url(chemin)>` |
 | `/wsc/v1/db` | GET | Analyse BDD lecture seule (options/cron/posts suspects) |
 
 Tous les endpoints sont sous le namespace `wsc/v1` et **rejettent toute requête non signée**.
+
+Depuis la 0.9.0, `/wsc/v1/file` accepte le chemin encodé en base64url (paramètre `p`, sans padding),
+annoncé par `/info` via `capabilities: ["file_b64"]`. Les pare-feux d'hébergeur (ModSecurity, Imunify360,
+LiteSpeed) bloquent toute URL contenant `wp-config.php` ou `.htaccess` — précisément les fichiers que les
+malwares modifient. Le paramètre `p` est signé comme le reste de la query (HMAC) et passe par la même
+lecture que `path` : confinement à la racine WordPress, fichiers de secrets jamais servis, caviardage de
+`wp-config.php`.
 
 ## Installation
 
